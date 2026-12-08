@@ -87,3 +87,31 @@ def test_change_of_liquidators_full_filing():
     print(errors)
 
     assert is_valid
+
+
+def test_liquidation_report_with_year():
+    """Assert that a liquidationReport with a liquidationReportYear is valid."""
+    filing = {'changeOfLiquidators': {'type': 'liquidationReport', 'liquidationReportYear': 2025}}
+
+    is_valid, errors = validate(filing, 'change_of_liquidators')
+
+    if errors:
+        for err in errors:
+            print(err.message)
+    print(errors)
+
+    assert is_valid
+
+
+def test_liquidation_report_invalid_year():
+    """Assert that a non-integer liquidationReportYear is invalid."""
+    filing = {'changeOfLiquidators': {'type': 'liquidationReport', 'liquidationReportYear': '2025'}}
+
+    is_valid, errors = validate(filing, 'change_of_liquidators')
+
+    if errors:
+        for err in errors:
+            print(err.message)
+    print(errors)
+
+    assert not is_valid
