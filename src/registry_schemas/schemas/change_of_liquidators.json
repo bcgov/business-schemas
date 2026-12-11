@@ -92,6 +92,13 @@
                     "format": "date",
                     "description": "Date of Commencement of Liquidation (YYYY-MM-DD)."
                 },
+                "liquidationReportYear": {
+                    "type": "integer",
+                    "title": "The year of the Liquidation Report being filed (liquidationReport only).",
+                    "examples": [
+                        2025
+                    ]
+                },
                 "courtOrder": {
                     "$ref": "https://bcrs.gov.bc.ca/.well_known/schemas/court_order#/properties/courtOrder"
                 },
